@@ -2,7 +2,9 @@ FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8000
+    PORT=8000 \
+    OMP_NUM_THREADS=1 \
+    MALLOC_ARENA_MAX=2
 
 WORKDIR /app
 
@@ -19,6 +21,9 @@ RUN uv pip install --system --no-cache -r pyproject.toml
 COPY 0.llm_call.py 1.1.researcher.py 1.2.analista.py 1.3.own_tools.py 1.4.rag_carros_eletricos.py 1.5.memory.py api.py carros_eletricos.pdf ./
 
 RUN mkdir -p /app/tmp
+
+# Pré-baixa o modelo de embeddings e indexa o PDF durante o build (economiza RAM no runtime do Render Free)
+RUN python -c "import importlib.util; s=importlib.util.spec_from_file_location('rag','1.4.rag_carros_eletricos.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.index_pdf()"
 
 EXPOSE 8000
 

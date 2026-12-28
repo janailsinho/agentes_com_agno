@@ -19,12 +19,12 @@ knowledge = Knowledge(
     description="Artigo sobre a história, funcionamento, tipos, vantagens e desvantagens dos veículos elétricos.",
     contents_db=DB,
     vector_db=ChromaDb(
-        collection="carros_eletricos",
+        collection="carros_eletricos_potion",
         path=str(BASE_DIR / "tmp" / "chromadb"),
         persistent_client=True,
         embedder=FastEmbedEmbedder(
-            id="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-            dimensions=384,
+            id="minishlab/potion-base-8M",
+            dimensions=256,
         ),
     ),
     max_results=3,
