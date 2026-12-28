@@ -43,9 +43,19 @@ AGENTS = {
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Garante que o PDF do agente RAG esteja indexado no ChromaDB ao subir em produção."""
-    await asyncio.to_thread(rag_carros_mod.index_pdf)
-    yield
+    """Indexa o PDF em segundo plano para não atrasar o healthcheck de deploy (Render/Railway)."""
+    async def _warm_rag():
+        try:
+            await asyncio.to_thread(rag_carros_mod.index_pdf)
+        except Exception as exc:
+            print(f"[RAG] Aviso ao indexar PDF em segundo plano: {exc}")
+
+    task = asyncio.create_task(_warm_rag())
+    try:
+        yield
+    finally:
+        if not task.done():
+            task.cancel()
 
 
 # App FastAPI base com as rotas customizadas para "Your app" (/api/*)

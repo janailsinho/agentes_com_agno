@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: agentes-com-agno-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://os.agno.com
+      - key: API_KEY
+        sync: false
+      - key: OS_SECURITY_KEY
+        sync: false
