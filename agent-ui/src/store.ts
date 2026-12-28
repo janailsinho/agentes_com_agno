@@ -82,7 +82,8 @@ export const useStore = create<Store>()(
         })),
       chatInputRef: { current: null },
       selectedEndpoint:
-        process.env.NEXT_PUBLIC_AGENT_OS_URL || 'http://localhost:8000',
+        process.env.NEXT_PUBLIC_AGENT_OS_URL ||
+        'https://agentes-com-agno.onrender.com',
       setSelectedEndpoint: (selectedEndpoint) =>
         set(() => ({ selectedEndpoint })),
       authToken: '',
@@ -108,7 +109,7 @@ export const useStore = create<Store>()(
         set(() => ({ isSessionsLoading }))
     }),
     {
-      name: 'endpoint-storage',
+      name: 'endpoint-storage-v2',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         selectedEndpoint: state.selectedEndpoint

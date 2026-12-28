@@ -173,7 +173,7 @@ const Endpoint = () => {
                       ? truncateText(selectedEndpoint, 21) ||
                         ENDPOINT_PLACEHOLDER
                       : process.env.NEXT_PUBLIC_AGENT_OS_URL ||
-                        'http://localhost:8000'}
+                        'https://agentes-com-agno.onrender.com'}
                   </p>
                   <div
                     className={`size-2 shrink-0 rounded-full ${getStatusColor(isEndpointActive)}`}
