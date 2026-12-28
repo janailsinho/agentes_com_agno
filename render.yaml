@@ -17,3 +17,16 @@ services:
         sync: false
       - key: OS_SECURITY_KEY
         sync: false
+
+  - type: web
+    name: agentes-com-agno-streamlit
+    runtime: docker
+    dockerfilePath: ./Dockerfile.streamlit
+    plan: free
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: AGENT_OS_URL
+        value: https://agentes-com-agno.onrender.com
+      - key: OS_SECURITY_KEY
+        sync: false
