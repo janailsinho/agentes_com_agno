@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets and local runtime data
+.env
+tmp/
+requests.log
+
+# Frontend (Agent UI)
+agent-ui/node_modules/
+agent-ui/.next/
+agent-ui/.env.local
+
+

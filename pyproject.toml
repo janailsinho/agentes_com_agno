@@ -1,0 +1,30 @@
+[project]
+name = "agno_curso"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "janailsinho", email = "josejanailson18@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "agno>=3.2.0",
+    "chromadb>=1.5.0",
+    "fastapi>=0.115.0",
+    "fastembed>=0.10.0",
+    "groq>=1.0.0",
+    "pypdf>=5.0.0",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.18",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "tavily-python>=0.7.9",
+    "uvicorn>=0.30.0",
+    "yfinance>=1.0.0",
+]
+
+[project.scripts]
+agno = "agno:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
